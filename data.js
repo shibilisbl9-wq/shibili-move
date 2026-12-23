@@ -150,8 +150,8 @@ const WORK = [
     ],
   },
   {
-    key: 'me', name: 'me', meta: 'Shibili Nuhman, visual designer', ink: '#1d1d1f',
-    hero: { me: 'me-portrait', pill: [.54, .3], full: [.52, .42] },
+    key: 'me', orb: 'face', name: 'me', meta: 'Shibili Nuhman, visual designer', ink: '#1d1d1f',
+    hero: { me: 'me-portrait', pill: [.54, .42], full: [.52, .42] },
     blocks: [['me', { bg: '#ffffff', ink: '#1d1d1f' }]],
   },
 ].filter(w => !w.off);

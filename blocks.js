@@ -125,10 +125,10 @@ const BLOCK = {
 
   /* the end of every page: m(o)ve, where the o is the next project */
   next(d, go) {
-    const e = el('section', 'b next'), w = WORK[d.i], still = d.still, b = el('button', '', `<span>m</span><span class="pill"><img alt="" src="${still}"><img alt="" src="${imgSrc('o-' + (w.orb || w.key))}"></span><span>ve</span>`), pill = b.querySelector('.pill'), im = pill.children; b.setAttribute('aria-label', 'Next: ' + w.name); b.dataset.cap = w.name; e.append(b, el('small', '', w.name)); let top, h, f, max; const fy = w.hero.pill || [.5, .5];
+    const e = el('section', 'b next'), w = WORK[d.i], still = d.still, b = el('button', '', `<span>m</span><span class="pill"><img alt="" src="${still}"><img alt="" src="${imgSrc('o-' + (w.orb || w.key))}"></span><span>ve</span>`), pill = b.querySelector('.pill'), im = pill.children; let grow = 0; b.setAttribute('aria-label', 'Next: ' + w.name); b.dataset.cap = w.name; e.append(b, el('small', '', w.name)); let top, h, f, max; const fy = w.hero.pill || [.5, .5];
     b.addEventListener('click', () => go(d.i, pill.getBoundingClientRect()));
-    return { e, lay(W, H) { h = H; f = Math.min(W * (W < 690 ? .2 : .17), H * .5); max = Math.max(f * 1.2, W * .9 - f * 2.2); e.style.setProperty('--f', f + 'px'); pill.style.setProperty('--pw', max * 1.04 + 'px'); im[0].style.transform = `translate(${-fy[0] * 100}%,${-fy[1] * 100}%)`; },
-      place() { top = e.offsetTop; }, upd(y) { const t = ease.io(seg(y, top - h * .62, top - h * .04)); pill.style.width = mix(f * .56, max, t) + 'px'; im[1].style.opacity = t > .12 ? 0 : 1; } };
+    return { e, lay(W, H) { h = H; f = Math.min(W * (W < 690 ? .2 : .17), H * .5); max = Math.max(f * 1.2, W * .9 - f * 2.2); e.style.setProperty('--f', f + 'px'); pill.style.setProperty('--pw', max * 1.04 + 'px'); im[0].style.transform = `translate(${-fy[0] * 100}%,${-fy[1] * 100}%)`; if (w.hero.ring) { im[0].style.width = '.56em'; im[0].style.borderRadius = '50%'; pill.style.background = w.hero.pillBg || '#f79a26'; } },
+      place() { top = e.offsetTop; }, upd(y) { const t = ease.io(seg(y, top - h * .62, top - h * .04)); pill.style.width = mix(f * .56, max, t) + 'px'; im[1].style.opacity = t > .12 ? 0 : 1; }, fire: () => go(d.i, pill.getBoundingClientRect()), charge(c) { if (c === grow) return; grow = c; b.style.transform = c ? `scale(${1 + .16 * ease.out(c)})` : ''; } };
   },
 
   /* who made all this */
@@ -137,6 +137,6 @@ const BLOCK = {
     e.innerHTML = `<section class="mine"><h2>I live in Dubai and I make brands <i>move.</i> Idea, shoot, design, edit, delivery: <i>one pair of hands.</i></h2><dl>${ME.jobs.map(j => row(j[0].replace(', ', ' to '), `<b>${j[1]}</b>${j[2]}`)).join('')}${row('I do', ME.does)}${row('I use', ME.tools)}${row('I speak', ME.speaks)}</dl></section>
       <section class="move${dam ? ' sky' : ''}"><div><h2>my next<br><i>move?</i></h2><p><a href="${ME.linkedin}" target="_blank" rel="noopener" data-cap="open linkedin">LinkedIn</a>${c ? `<a href="mailto:${c.mail}" data-cap="write to me">${c.mail}</a><a href="tel:${c.phone.replace(/ /g, '')}" data-cap="call me">${c.phone}</a>` : ''}</p></div></section>`;
     const mv = e.querySelector('.move'); mv.prepend(pic(dam ? { k: 'me-damac', cap: 'damac, sunset. my photo' } : { k: 'photo-t-lit', cap: 'lights on. my photo' }));
-    return { e, tones: () => [[0, '#ffffff'], [mv.offsetTop, dam ? '#dca08c' : IMG['photo-t-lit'][3]]] };
+    return { e, tones: () => [[0, '#ffffff'], [mv.offsetTop, dam ? '#cb9c87' : IMG['photo-t-lit'][3]]] };
   },
 };
